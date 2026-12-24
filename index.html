@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>射擊喪屍羊！Shot Zombie Sheep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <!-- 頂部 HUD -->
+    <header class="hud">
+      <div class="timer-box" id="timerBox">
+        <span class="clock-icon">⏱</span>
+        <strong id="timeText">30</strong>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill">擊殺 <strong id="scoreText">0</strong></div>
+        <div class="stat-pill">連擊 <strong id="comboText">0</strong></div>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" id="muteBtn" title="開關音效">🔊</button>
+        <button class="icon-btn" id="pauseBtn" title="暫停">⏸</button>
+      </div>
+    </header>
+
+    <!-- 遊戲主舞台（直式經典比例） -->
+    <div class="stage" id="stage">
+      <!-- 枯樹與蜘蛛網背景裝飾 -->
+      <div class="tree-bg"></div>
+      <div class="web left"></div>
+      <div class="web right"></div>
+
+      <!-- 3 條垂直軌道（喪屍羊由上往下排隊） -->
+      <div class="lanes" id="lanes">
+        <div class="lane" data-lane="0"><div class="beam" id="beam0"></div></div>
+        <div class="lane" data-lane="1"><div class="beam" id="beam1"></div></div>
+        <div class="lane" data-lane="2"><div class="beam" id="beam2"></div></div>
+      </div>
+
+      <!-- 喪屍羊隊列容器 -->
+      <div class="sheep-layer" id="sheepLayer"></div>
+
+      <!-- 粒子特效畫布 -->
+      <canvas id="fxCanvas" width="420" height="600"></canvas>
+
+      <!-- 提示文字 -->
+      <div class="banner-tip" id="bannerTip">用 V / B / N 射擊！</div>
+
+      <!-- 底部鐵柵欄與 3 顆 SHOOT 準心按鈕 -->
+      <div class="fence-area">
+        <div class="shoot-buttons">
+          <button class="shoot-btn" data-lane="0" id="btn0">
+            <span class="shoot-word">SHOOT</span>
+            <span class="key-hint">V</span>
+          </button>
+          <button class="shoot-btn" data-lane="1" id="btn1">
+            <span class="shoot-word">SHOOT</span>
+            <span class="key-hint">B</span>
+          </button>
+          <button class="shoot-btn" data-lane="2" id="btn2">
+            <span class="shoot-word">SHOOT</span>
+            <span class="key-hint">N</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 標題畫面 -->
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <h1>🐑 射擊喪屍羊！</h1>
+          <p class="sub">Shot Zombie Sheep</p>
+          <p class="desc">
+            限時 <strong>30 秒</strong> 手速大比拚！<br />
+            看準<strong>最前排（黃色箭頭）</strong>的喪屍羊，<br />
+            按下對應按鍵消滅牠們，衝上排行榜！
+          </p>
+          <div class="key-guide">
+            <div><kbd>V</kbd><span>左軌</span></div>
+            <div><kbd>B</kbd><span>中軌</span></div>
+            <div><kbd>N</kbd><span>右軌</span></div>
+          </div>
+          <button class="primary-btn" id="startBtn">開始射擊 (30s)</button>
+          <div class="mini-board" id="startBoard"></div>
+        </div>
+      </div>
+
+      <!-- 暫停畫面 -->
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="card">
+          <h2>遊戲暫停</h2>
+          <button class="primary-btn" id="resumeBtn">繼續射擊</button>
+          <button class="secondary-btn" id="restartFromPauseBtn">重新開始</button>
+        </div>
+      </div>
+
+      <!-- 結算與排行榜畫面 -->
+      <div class="overlay hidden" id="endOverlay">
+        <div class="card">
+          <div class="new-rec hidden" id="newRecBadge">🎉 新紀錄上榜！</div>
+          <h2>時間到！結算成績</h2>
+          <div class="result-grid">
+            <div class="res-box"><span>總擊殺</span><strong id="finalScore">0</strong></div>
+            <div class="res-box"><span>平均手速</span><strong id="finalCps">0.0/s</strong></div>
+            <div class="res-box"><span>最高連擊</span><strong id="finalCombo">0</strong></div>
+          </div>
+          <div class="leaderboard" id="endBoard"></div>
+          <button class="primary-btn" id="restartBtn">再挑戰一次</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
